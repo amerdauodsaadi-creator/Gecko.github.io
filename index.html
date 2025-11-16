@@ -1,0 +1,252 @@
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gecko — Clothing</title>
+    <meta name="description" content="Gecko — Clothing presentation" />
+    <style>
+        :root{
+            --green: #36b37e; /* main brand green — tweak if needed */
+            --bg-dark: #0f0f10;
+            --muted: #9b9b9b;
+            --max-width: 1100px;
+            --radius: 14px;
+            --glass: rgba(255,255,255,0.04);
+            --ease: cubic-bezier(.2,.9,.3,1);
+            --ff: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family:var(--ff);
+            background: linear-gradient(180deg,#0b0b0b 0%, #0f1112 100%);
+            color:#fff;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            scroll-behavior:smooth;
+            line-height:1.4;
+        }
+        a{color:inherit;text-decoration:none}
+        .wrap{max-width:var(--max-width);margin:0 auto;padding:28px}
+
+        /* NAV */
+        header{
+            position:sticky;top:12px;z-index:40;backdrop-filter: blur(6px);
+        }
+        .nav-inner{
+            display:flex;align-items:center;justify-content:space-between;gap:16px;
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border-radius:999px;padding:8px 12px;border:1px solid rgba(255,255,255,0.03);
+        }
+        .brand{display:flex;align-items:center;gap:10px}
+        .logo{width:46px;height:46px;background:var(--glass);border-radius:10px;display:grid;place-items:center;overflow:hidden}
+        .logo img{width:36px;height:36px;object-fit:contain}
+        .site-title{font-weight:700;font-size:16px}
+        nav a{padding:10px 12px;border-radius:10px;font-size:14px;color:var(--muted)}
+        nav a:hover{background:rgba(255,255,255,0.02);color:#fff}
+
+        /* HERO */
+        .hero{
+            display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;padding:60px 0;
+        }
+        .hero-left h1{font-size:48px;margin:0 0 8px 0;line-height:1.02}
+        .hero-left p{color:var(--muted);margin:0 0 18px 0}
+        .cta{display:flex;gap:12px;align-items:center}
+        .btn{background:var(--green);color:#02110b;padding:12px 18px;border-radius:12px;font-weight:700;border:none;cursor:pointer;transition:transform .18s var(--ease)}
+        .btn:active{transform:translateY(2px)}
+        .ghost{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparentcolor:##9b9b9b}
+
+        /* Mock phone / hero image */
+        .hero-right{display:grid;place-items:center}
+        .phone{
+            width:320px;height:520px;border-radius:28px;background:linear-gradient(180deg,#0b0b0b,#141516);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,0.03);
+            transform-origin:center;transition:transform .5s var(--ease);
+        }
+        .phone:hover{transform:translateY(-10px) rotate(-1deg)}
+        .phone-screen{flex:1;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);display:grid;place-items:center;padding:18px}
+        .phone img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+        .badge{position:absolute;right:18px;top:18px;background:rgba(0,0,0,0.5);padding:6px 10px;border-radius:999px;font-size:12px;color:var(--muted)}
+
+        /* COLLECTION */
+        .section{padding:60px 0}
+        .section h2{font-size:28px;margin:0 0 6px}
+        .section p.small{color:var(--muted);margin:0 0 18px}
+
+        .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+        .card{position:relative;border-radius:14px;overflow:hidden;background:#111;border:1px solid rgba(255,255,255,0.03);cursor:pointer;transform:translateY(0);transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
+        .card img{width:100%;height:320px;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+        .card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,0.6)}
+        .card:hover img{transform:scale(1.08)}
+        .card .meta{position:absolute;left:12px;bottom:12px;color:#fff;font-weight:700;background:linear-gradient(90deg,rgba(0,0,0,0.35),transparent);padding:8px 12px;border-radius:10px}
+
+        /* ABOUT */
+        .about{display:flex;gap:20px;align-items:center}
+        .about .text{flex:1}
+        .about .image{width:320px;height:220px;border-radius:12px;overflow:hidden}
+        .about .image img{width:100%;height:100%;object-fit:cover}
+
+        /* FOOTER */
+        footer{padding:36px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02)}
+
+        /* small screens */
+        @media (max-width:880px){
+            .hero{grid-template-columns:1fr;gap:20px}
+            .gallery{grid-template-columns:repeat(2,1fr)}
+            .phone{width:280px;height:440px}
+            .hero-left h1{font-size:36px}
+        }
+        @media (max-width:520px){
+            .gallery{grid-template-columns:1fr}
+            .logo{width:40px;height:40px}
+            .phone{width:220px;height:360px}
+        }
+
+        /* Entrance animations triggered by JS adding .in-view */
+        .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+        .reveal.in-view{opacity:1;transform:translateY(0)}
+
+        /* subtle floating text for hero split */
+        .floaty{display:inline-block;transform-origin:center;animation:floaty 5s ease-in-out infinite}
+        @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+        /* tiny utilities */
+        .muted{color:var(--muted)}
+        .center{text-align:center}
+    </style>
+</head>
+<body>
+    <header class="wrap">
+        <div class="nav-inner">
+            <div class="brand">
+                <div class="logo"><img src="https://uploads.onecompiler.io/4428dypdk/4428dxgnw/logo.png.png" alt="Gecko logo"/></div>
+                <div>
+                    <div class="site-title">Gecko</div>
+                    <div class="muted" style="font-size:12px">clothing</div>
+                </div>
+            </div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#collection">Collection</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap" id="home">
+        <section class="hero">
+            <div class="hero-left">
+                <h1 class="reveal">Gecko — <span class="floaty" style="color:var(--green)">Feel the fit</span></h1>
+                <p class="muted reveal">Clean, modern clothing — designed for everyday moves. Preview our selected collection below.</p>
+                <div class="cta reveal">
+                    <button class="btn" onclick="location.href='#collection'">View collection</button>
+                    <button class="ghost" onclick="location.href='#contact'">Contact</button>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="phone reveal">
+                    <div class="badge">Preview</div>
+                    <div class="phone-screen">
+                        <img src="https://uploads.onecompiler.io/4428dypdk/4428dxgnw/hero%20sample%20cloth%207.jpeg" alt="hero sample" onerror="this.style.filter='grayscale(60%)'"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="collection" class="section">
+            <h2 class="reveal">Collection</h2>
+            <p class="small reveal muted">Hover any item to preview motion. Replace the sample images with your product photos.</p>
+            <div class="gallery">
+                <div class="card reveal">
+                    <img src="https://uploads.onecompiler.io/4428dypdk/4428dxgnw/cloth%202.jpeg" alt="product 1" />
+                    <div class="meta"></div>
+                </div>
+                <div class="card reveal">
+                    <img src="https://uploads.onecompiler.io/4428dypdk/4428dxgnw/cloth%205.jpeg" alt="product 2" />
+                    <div class="meta"></div>
+                </div>
+                <div class="card reveal">
+                    <img src="https://uploads.onecompiler.io/4428dypdk/4428dxgnw/cloth%203.jpeg" alt="product 3" />
+                    <div class="meta"></div>
+                </div>
+                <div class="card reveal">
+                    <img src="https://uploads.onecompiler.io/4428dypdk/4428dxgnw/cloth%201.jpeg" alt="product 4" />
+                    <div class="meta"></div>
+                </div>
+                <div class="card reveal">
+                    <img src="https://uploads.onecompiler.io/4428dypdk/4428dxgnw/cloth%204.jpeg" alt="product 5" />
+                    <div class="meta"></div>
+                </div>
+                <div class="card reveal">
+                    <img src="https://uploads.onecompiler.io/4428dypdk/4428dxgnw/cloth%206.jpeg" alt="product 6" />
+                    <div class="meta"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="about">
+                <div class="text reveal">
+                    <h2>About Gecko</h2>
+                    <p class="muted">Gecko is a small clothing label focused on comfort and clean lines. This is a simple presentation site — once you get product images, swap them in and you're ready to share.</p>
+                    <p class="muted">Want shop features (cart, checkout)? I can add that later when you want to sell.</p>
+                </div>
+                <div class="image reveal">
+                    <img src="https://uploads.onecompiler.io/4428dypdk/4428dxgnw/ChatGPT%20Image%20Oct%2020,%202025,%2011_19_11%20PM.png" alt="about sample" />
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section center">
+            <h2 class="reveal">Contact</h2>
+            <p class="muted reveal">Email: <a href="mailto:hello@gecko.com">hello@gecko.com</a> — or replace with your client's contact.</p>
+            <div class="reveal" style="margin-top:18px">
+                <a class="btn" href="mailto:hello@gecko.com">Send email</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="wrap">
+        <div class="center">
+            <div class="muted">© Gecko — Made with ❤️</div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple intersection observer to reveal elements when they enter viewport
+        const observer = new IntersectionObserver((entries)=>{
+            entries.forEach(e=>{
+                if(e.isIntersecting){
+                    e.target.classList.add('in-view');
+                    observer.unobserve(e.target);
+                }
+            })
+        },{threshold:0.12});
+
+        document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+        // Improve anchor scroll offset (sticky header)
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{
+            a.addEventListener('click',e=>{
+                const target = document.querySelector(a.getAttribute('href'));
+                if(target){
+                    e.preventDefault();
+                    const rect = target.getBoundingClientRect();
+                    const offset = window.scrollY + rect.top - 22; // small offset
+                    window.scrollTo({top:offset,behavior:'smooth'});
+                }
+            });
+        });
+
+        // Tiny accessibility: keyboard focus styles for cards
+        document.querySelectorAll('.card').forEach(c=>{
+            c.setAttribute('tabindex','0');
+            c.addEventListener('keypress', (e)=>{ if(e.key === 'Enter') c.click(); });
+        });
+    </script>
+</body>
+</html>
